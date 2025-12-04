@@ -1,0 +1,128 @@
+Cursor Prompt: Interactive L&D Project Updates Dashboard (React)
+
+You are helping build a modern, sleek, responsive L&D Project Updates
+Dashboard prototype in React.
+The goal is to visualize team projects at a glance—who is working on
+what, project status, alignment to high‑level L&D goals, and workflow
+progress.
+
+Build using the following requirements:
+
+------------------------------------------------------------------------
+
+🎯 Overall Purpose
+
+Create an interactive dashboard that allows the L&D team to quickly
+understand: - Current projects in progress
+- Who owns each project
+- Where each project sits in the workflow
+- How projects tie into high-level team goals
+- Percent completion and progress visualization
+- Any blockers or next steps
+
+Use dummy data for projects, goals, progress, owners, and workflow
+stages, since this is a prototype.
+
+------------------------------------------------------------------------
+
+🖥️ Technical Requirements
+
+-   Framework: React
+-   Styling: TailwindCSS (preferred) or any modern styling library
+-   Component Structure: Modular, easy to expand
+-   Responsiveness: Works beautifully across desktop, tablet, and mobile
+-   Interaction:
+    -   Sort / filter projects (owner, workflow stage, goal alignment,
+        completion %)
+    -   Expandable project cards or drawers for more detail
+    -   Visual progress indicators (progress bars, Kanban-style status,
+        badges, etc.)
+    -   Ability to click into a goal to see related projects
+
+------------------------------------------------------------------------
+
+📊 Dummy Data Requirements
+
+Provide sample data structures for: - Team Members - High-Level Team
+Goals - Projects - Workflow Stages - Project Progress
+
+Example fields:
+
+    {
+      "goals": [{ "id": 1, "title": "Enhance onboarding experience", "description": "Improve new hire learning journey." }],
+      "team": [{ "id": 1, "name": "Alex Lopez", "role": "L&D Specialist" }],
+      "workflowStages": ["Ideation", "Design", "Development", "Review", "Deployment"],
+      "projects": [{
+        "id": 1,
+        "name": "New Manager Training",
+        "ownerId": 1,
+        "goalId": 1,
+        "stage": "Design",
+        "progress": 42,
+        "description": "Creating a new program for first‑time managers."
+      }]
+    }
+
+------------------------------------------------------------------------
+
+🧩 Features to Include
+
+-   Dashboard Overview
+
+    -   Total projects, projects per workflow stage, progress summaries
+    -   Goal alignment overview (e.g., donut or bar visualization)
+
+-   Project List or Cards
+
+    -   Owner avatar
+    -   Stage badge
+    -   Goal tag
+    -   Progress bar
+    -   CTA to view details
+
+-   Project Detail View
+
+    -   Goals, owner, timeline, blockers
+    -   Workflow steps with visual indicators
+
+-   Filtering & Sorting Tools
+
+-   Expandable Goals View
+
+    -   Display which projects contribute to each goal
+
+------------------------------------------------------------------------
+
+🎨 Design Notes
+
+-   Use a clean, modern UI
+-   Generous spacing, soft shadows, rounded corners
+-   Color system that clearly communicates status
+-   Smooth micro‑interactions
+-   Icons (Lucide recommended)
+
+------------------------------------------------------------------------
+
+🧱 Deliverables
+
+-   A fully working React dashboard prototype
+-   Uses dummy data to power UI
+-   Fully responsive
+-   Clean, well-structured components
+-   Ready for future integration with live data
+
+------------------------------------------------------------------------
+
+⚡ Instructions for Cursor
+
+1.  Generate a new React project or drop components into an existing
+    workspace.
+2.  Use this prompt as the build specification.
+3.  Break code into logical components (Dashboard, GoalsPanel,
+    ProjectCard, Filters, etc.)
+4.  Prioritize clarity, usability, and visual appeal.
+
+------------------------------------------------------------------------
+
+Begin building the interactive L&D Project Updates Dashboard according
+to the specs above.

@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-slate-100 antialiased;
+  }
+
+  /* Improved focus styles for accessibility */
+  :focus-visible {
+    @apply outline-none ring-2 ring-cyan-400 ring-offset-2 ring-offset-slate-900;
+  }
+
+  /* Remove default focus ring from elements that will have custom focus styles */
+  button:focus,
+  a:focus,
+  select:focus,
+  input:focus,
+  textarea:focus {
+    @apply outline-none;
+  }
+
+  /* Ensure minimum touch target size for mobile */
+  button,
+  [role="button"],
+  a,
+  select {
+    min-height: 44px;
+  }
+
+  /* Improve text rendering */
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Accessible progress bar base */
+  .progress-bar {
+    @apply h-2 overflow-hidden rounded-full bg-slate-800;
+  }
+
+  .progress-bar-fill {
+    @apply h-full rounded-full bg-gradient-to-r from-cyan-400 via-emerald-400 to-cyan-400 transition-all duration-300;
+  }
+
+  /* Skip link for keyboard navigation */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-cyan-600 focus:px-4 focus:py-2 focus:text-white;
+  }
+
+  /* Card focus state */
+  .card-interactive {
+    @apply transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-slate-900;
+  }
+
+  /* Form field styles */
+  .form-label {
+    @apply text-sm font-medium text-slate-300;
+  }
+
+  .form-input {
+    @apply w-full rounded-xl border border-slate-600 bg-slate-800/80 px-4 py-3 text-sm text-slate-100 placeholder-slate-400 transition-all focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/40;
+  }
+
+  .form-select {
+    @apply w-full cursor-pointer rounded-xl border border-slate-600 bg-slate-800/80 px-4 py-3 text-sm text-slate-100 transition-all focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/40;
+  }
+}
+
+@layer utilities {
+  /* Screen reader only - visible on focus */
+  .sr-only-focusable:focus {
+    @apply not-sr-only;
+  }
+
+  /* High contrast mode support */
+  @media (prefers-contrast: high) {
+    .ring-slate-800 {
+      @apply ring-slate-600;
+    }
+    
+    .text-slate-400 {
+      @apply text-slate-300;
+    }
+    
+    .text-slate-500 {
+      @apply text-slate-400;
+    }
+  }
+}
